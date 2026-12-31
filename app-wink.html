@@ -346,5 +346,5 @@ addEventListener('hashchange',route);
 render();route();schedule();
 }
 </script>
-<script>(function(){if(self!==top)document.documentElement.classList.add("in-modal");var p=document.querySelector(".phone");if(!p)return;function fit(){p.style.zoom=1;var top=document.documentElement.classList.contains("in-modal")?16:72;var z=Math.min(1,(innerHeight-top-16)/p.offsetHeight,(innerWidth-16)/p.offsetWidth);p.style.zoom=z;}addEventListener("resize",fit);fit();})();</script></body>
+<script>(function(){if(self!==top)document.documentElement.classList.add("in-modal");var p=document.querySelector(".phone");if(!p)return;function fit(){p.style.zoom=1;var top=document.documentElement.classList.contains("in-modal")?16:72;var z=Math.min(1,(innerHeight-top-16)/p.offsetHeight,(innerWidth-16)/p.offsetWidth);p.style.zoom=z;}addEventListener("resize",fit);fit();})();</script><script>if(self!==top)document.addEventListener("click",function(e){if(!e.target.closest(".phone"))parent.postMessage("demo-close","*");});</script></body>
 </html>
