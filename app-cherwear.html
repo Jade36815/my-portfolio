@@ -196,7 +196,7 @@ svg{display:block}
 @keyframes btc-draw{from{stroke-dashoffset:220}to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){#back-to-case .btc-arrow{animation:none}}
 @media (max-width:1100px){#back-to-case .btc-big{font-size:19px}#back-to-case .btc-small{display:none}}@media (max-width:700px){#back-to-case{top:12px;left:14px}}
-</style></head>
+</style><style id="v30-fit">#back-to-case{top:16px;left:16px;align-items:center;gap:8px;padding:10px 18px 10px 14px;border-radius:999px;background:#F4F0E8;color:#2E3B32;border:1px solid rgba(31,42,34,.12);box-shadow:0 10px 30px -12px rgba(31,42,34,.35);font-family:Inter,system-ui,sans-serif}#back-to-case .btc-arrow{font-family:Inter,system-ui,sans-serif;font-size:18px;padding:0;animation:none}#back-to-case .btc-small{display:none}#back-to-case .btc-big{font-family:Inter,system-ui,sans-serif;font-style:normal;font-size:15px!important;font-weight:600;padding:0}#back-to-case svg{display:none}#back-to-case:hover{background:#fff}html.in-modal #back-to-case{display:none}</style></head>
 <body><a id="back-to-case" href="cherwear.html" aria-label="Back to case study"><span class="btc-arrow">&larr;</span><span class="btc-text"><span class="btc-small">Done exploring?</span><span class="btc-big">Back to the case study<svg viewBox="0 0 200 10" preserveAspectRatio="none"><path d="M2 6 C 40 1, 80 9, 120 4 S 180 7, 198 3"/></svg></span></span></a>
 <div class="phone"><div class="scr" id="scr"></div></div>
 <input type="file" id="file" accept="image/*" hidden>
@@ -444,5 +444,5 @@ render();route();
  mo.observe(document.body,{childList:true,subtree:true});
 })();
 </script>
-</body>
+<script>(function(){if(self!==top)document.documentElement.classList.add("in-modal");var p=document.querySelector(".phone");if(!p)return;function fit(){p.style.zoom=1;var top=document.documentElement.classList.contains("in-modal")?16:72;var z=Math.min(1,(innerHeight-top-16)/p.offsetHeight,(innerWidth-16)/p.offsetWidth);p.style.zoom=z;}addEventListener("resize",fit);fit();})();</script></body>
 </html>
