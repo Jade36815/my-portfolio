@@ -213,6 +213,18 @@ img.zoomable:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
 [data-nav] nav[aria-label=Main]>a[href$=".pdf"]{min-height:38px!important;padding:0 14px!important;font-size:14px!important}
 [data-nav] nav[aria-label=Breadcrumb]{padding:8px 14px!important;font-size:14px!important;flex:none}
 }
+/* v33 critique: roomier tab bar */
+[data-secbar]>div:not([data-progress]){gap:10px!important;min-height:66px!important}
+[data-secnav]{padding:9px 16px!important}
+/* v33 critique: footer in one font, even spacing, stacks earlier and centers */
+footer>div:last-child{margin-top:32px!important;padding-bottom:0;align-items:center}
+footer{padding-bottom:32px!important}
+footer [data-spec-toggle]{font-size:14px!important}
+@media (max-width:900px){
+footer>div:last-child{flex-direction:column;align-items:center!important;text-align:center;gap:16px!important}
+footer>div:last-child>span:first-child{justify-content:center}
+footer>div:last-child>span:last-child{width:100%;max-width:420px;justify-content:space-evenly}
+}
 </style>
 </head>
 <body>
