@@ -195,6 +195,24 @@ img.zoomable:focus-visible{outline:3px solid var(--sage);outline-offset:3px}
 [data-demo-x]{position:absolute;top:16px;right:16px;z-index:2;width:48px;height:48px;border-radius:50%;border:0;background:#F4F0E8;color:#1F2A22;font-size:30px;line-height:1;cursor:pointer;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:0}
 [data-demo-x]:hover{background:#fff}
 [data-demo-x]:focus-visible{outline:3px solid #C9A227;outline-offset:3px}
+/* v32 dark mode: projects flood to a deep sage (dim, not bright), darker cards keep text crisp */
+:root[data-flood=night][data-theme=dark]{--flood:#384A3D}
+:root[data-flood=night][data-theme=dark] #work.lit{--bg:#384A3D;--card:#2A372E;--ink:#F1ECE3;--mute:#C2CCC4;--sage:#CFDDD1;--line:rgba(241,236,227,0.12);--tint:rgba(207,221,209,0.16);--pillbd:rgba(207,221,209,0.34);--soft:rgba(241,236,227,0.06)}
+[data-theme=dark] [data-nav].ondark{--bg:#384A3D;--card:#2A372E;--sage:#CFDDD1;--btn:#CFDDD1;--btntx:#141915}
+@media (prefers-color-scheme: dark){:root[data-flood=night]:not([data-theme=light]){--flood:#384A3D}:root[data-flood=night]:not([data-theme=light]) #work.lit{--bg:#384A3D;--card:#2A372E;--ink:#F1ECE3;--mute:#C2CCC4;--sage:#CFDDD1;--line:rgba(241,236,227,0.12);--tint:rgba(207,221,209,0.16);--pillbd:rgba(207,221,209,0.34);--soft:rgba(241,236,227,0.06)}:root:not([data-theme=light]) [data-nav].ondark{--bg:#384A3D;--card:#2A372E;--sage:#CFDDD1;--btn:#CFDDD1;--btntx:#141915}}
+/* v32 mobile header: star-only logo and the pill share one row, spaced evenly */
+@media (max-width:560px){
+[data-nav] header{flex-wrap:nowrap!important;justify-content:space-evenly!important;align-items:center!important;gap:0!important;padding:0!important;min-height:64px!important}
+[data-nav] header [data-logo]{align-items:center!important;flex:none}
+[data-nav] header [data-logo]>span{display:none!important}
+[data-nav] header [data-logo] svg,[data-nav] header [data-logo].lg-small svg{height:46px!important;margin:0!important}
+[data-nav] nav[aria-label=Main]{gap:2px!important;padding:4px 4px 4px 8px!important;flex:none}
+[data-nav] nav[aria-label=Main]>a:not([href$=".pdf"]){padding:8px 7px!important;font-size:14px!important}
+[data-nav] nav[aria-label=Main]>span{margin:0 2px!important}
+[data-nav] nav[aria-label=Main] [data-theme-toggle]{width:38px!important;height:38px!important}
+[data-nav] nav[aria-label=Main]>a[href$=".pdf"]{min-height:38px!important;padding:0 14px!important;font-size:14px!important}
+[data-nav] nav[aria-label=Breadcrumb]{padding:8px 14px!important;font-size:14px!important;flex:none}
+}
 </style>
 </head>
 <body>
