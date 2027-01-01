@@ -225,6 +225,30 @@ footer>div:last-child{flex-direction:column;align-items:center!important;text-al
 footer>div:last-child>span:first-child{justify-content:center}
 footer>div:last-child>span:last-child{width:100%;max-width:420px;justify-content:space-evenly}
 }
+/* v34 bigger, livelier scroll star */
+[data-cue]{bottom:84px!important;padding:8px 18px}
+[data-cue-swing]{scale:1.75;transform-origin:50% 0!important}
+[data-cue-swing]>span:first-child{height:40px!important}
+[data-cue-swing] svg{filter:drop-shadow(0 0 8px rgba(201,162,39,.55))}
+@media (prefers-reduced-motion:no-preference){[data-cue]{animation:cueBob 2.4s ease-in-out infinite}}
+@keyframes cueBob{0%,100%{translate:-50% 0}50%{translate:-50% 8px}}
+[data-cue]{transform:none!important;translate:-50% 0}
+[data-cue]:hover [data-cue-swing] svg{filter:drop-shadow(0 0 14px rgba(201,162,39,.85))}
+@media (max-width:760px){[data-cue-swing]{scale:1.5}}
+/* v35 hero CTA as a soft outlined pill */
+[data-hero-cta]{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--pillbd);color:var(--ink);font-size:15px;font-weight:500;text-decoration:none;transition:background .2s,border-color .2s}
+[data-hero-cta] span{transition:translate .2s}
+[data-hero-cta]:hover{background:var(--tint);border-color:var(--sage)}
+[data-hero-cta]:hover span{translate:3px 0}
+[data-cue]>span:first-child{margin-bottom:4px}
+/* v36 home star sits on its own backing so scrolled tabs slide under it cleanly */
+[data-sbhome]{left:0!important;width:calc(max(0px,(100% - 1360px)/2) + clamp(24px,5vw,72px) + 38px)!important;height:100%!important;justify-content:flex-end!important;padding-right:6px;box-sizing:border-box;background:linear-gradient(to right,var(--bg) 82%,transparent)}
+@media (min-width:1000px){[data-sbhome]{background:none}}
+[data-sbhome]{width:calc(max(0px,(100% - 1360px)/2) + clamp(24px,5vw,72px) + 60px)!important;padding-right:24px;background:linear-gradient(to right,var(--bg) 70%,transparent)!important}
+[data-secbar].stuck>div:not([data-progress]){padding-left:calc(clamp(24px,5vw,72px) + 48px)!important}
+@media (min-width:1000px){[data-sbhome]{background:none!important}}
+[data-sbhome]{justify-content:flex-start!important;padding:0 0 0 calc(max(0px,(100% - 1360px)/2) + clamp(24px,5vw,72px) - 4px)!important;width:calc(max(0px,(100% - 1360px)/2) + clamp(24px,5vw,72px) + 66px)!important;background:linear-gradient(to right,var(--bg) calc(100% - 26px),transparent)!important}
+@media (min-width:1000px){[data-sbhome]{background:none!important}}
 </style>
 </head>
 <body>
@@ -514,9 +538,9 @@ h.addEventListener('mouseleave',function(){s.forEach(function(el){el.style.setPr
 (function(){var sb=document.querySelector('[data-secbar]');if(!sb)return;var y0=sb.getBoundingClientRect().top+scrollY;
 function c(){sb.classList.toggle('stuck',scrollY>y0+2);}addEventListener('scroll',c,{passive:true});addEventListener('resize',function(){sb.classList.remove('stuck');y0=sb.getBoundingClientRect().top+scrollY;c();});c();})();
 </script><script>
-(function(){var sb=document.querySelector('[data-secbar]');if(!sb)return;var sc=sb.firstElementChild;if(!sc)return;
+(function(){var sb=document.querySelector('[data-secbar]');if(!sb)return;var sc=sb.querySelector(':scope>div:not([data-progress])');if(!sc)return;
 function e(){sb.classList.toggle('end',sc.scrollLeft+sc.clientWidth>=sc.scrollWidth-4);}sc.addEventListener('scroll',e,{passive:true});e();
-new MutationObserver(function(){var a=sc.querySelector('.on');if(a&&sc.scrollWidth>sc.clientWidth){var l=a.offsetLeft-24;sc.scrollTo({left:l,behavior:'smooth'});}}).observe(sc,{subtree:true,attributes:true,attributeFilter:['class']});})();
+new MutationObserver(function(){var a=sc.querySelector('.on');if(a&&sc.scrollWidth>sc.clientWidth){var ar=a.getBoundingClientRect(),sr=sc.getBoundingClientRect();var l=sc.scrollLeft+ar.left-sr.left-(sr.width-ar.width)/2;sc.scrollTo({left:Math.max(0,l),behavior:'smooth'});}}).observe(sc,{subtree:true,attributes:true,attributeFilter:['class']});})();
 </script><script>
 (function(){if(!document.querySelector('[data-secbar]'))return;
 var imgs=[].slice.call(document.querySelectorAll('section img')).filter(function(i){return !i.closest('a,[data-nav],footer')&&!i.closest('[data-hang]');});
